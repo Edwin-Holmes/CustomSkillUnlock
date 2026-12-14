@@ -194,9 +194,7 @@
 	if( colorsList.Contains(SC_Blue) ) {
 		colorBorderId += "Blue";
 	}
-	if( colorsList.Contains(SC_Yellow) ) {	//Yellow border for general skills
-		colorBorderId += "Yellow";
-	}
+	// 5.00 _Top/_Bottom border frames do not include Yellow; omit it so Red/Green/Blue borders still render
 
 	if (includePosition) {
 		if( BSS_SkillSlot3 <= slotId ) {
@@ -222,7 +220,7 @@
 	
 	wrappedMethod();
 	
-	if ( CSUGetMutationsColourLocked() && !CSUGetAllowYellowInMutationSlots() ) {
+	if ( CSUGetMutationsColourLocked() ) {
 		return;
 	}
 
@@ -274,7 +272,7 @@
 
 	wrappedMethod(curSlot);
 
-	if ( CSUGetMutationsColourLocked() && !CSUGetAllowYellowInMutationSlots() ) {
+	if ( CSUGetMutationsColourLocked() ) {
 		return;
 	}
 

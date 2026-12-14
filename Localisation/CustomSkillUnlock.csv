@@ -17,22 +17,22 @@
 ; Slot Unlock Cost Section
 2110822020||panel_Slot_Unlock|<font color="#CEB889">Slot Unlocks</font>
 2110822021||preset_Mods_CSU_Slot_Unlock|<font color="#CEB889">Slot Unlock Requirements</font>
-2110822022||option_Slot_1_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 1
-2110822023||option_Slot_2_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 2
-2110822024||option_Slot_3_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 3
-2110822025||option_Slot_4_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 4
-2110822026||option_Slot_5_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 5
-2110822027||option_Slot_6_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 6
-2110822028||option_Slot_7_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 7
-2110822029||option_Slot_8_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 8
-2110822030||option_Slot_9_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 9
-2110822031||option_Slot_10_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 10
-2110822032||option_Slot_11_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 11
-2110822033||option_Slot_12_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 12
-2110822034||option_Mutagen_1_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 1
-2110822035||option_Mutagen_2_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 2
-2110822036||option_Mutagen_3_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 3
-2110822037||option_Mutagen_4_Lvl|<font color="#D4A76F">Level</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 4
+2110822022||option_Slot_1_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 1
+2110822023||option_Slot_2_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 2
+2110822024||option_Slot_3_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 3
+2110822025||option_Slot_4_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 4
+2110822026||option_Slot_5_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 5
+2110822027||option_Slot_6_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 6
+2110822028||option_Slot_7_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 7
+2110822029||option_Slot_8_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 8
+2110822030||option_Slot_9_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 9
+2110822031||option_Slot_10_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 10
+2110822032||option_Slot_11_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 11
+2110822033||option_Slot_12_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#9B8556">Skill Slot</font> 12
+2110822034||option_Mutagen_1_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 1
+2110822035||option_Mutagen_2_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 2
+2110822036||option_Mutagen_3_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 3
+2110822037||option_Mutagen_4_Lvl|<font color="#D4A76F">Skill Points</font> Required to Unlock <font color="#7E8185">Mutagen Slot</font> 4
 2110822038||option_Mutation_CostSlot_1|<font color="#708090">Mutations</font> Required to Unlock <font color="#808080">Bonus Skill Slot</font> 1
 2110822039||option_Mutation_CostSlot_2|<font color="#708090">Mutations</font> Required to Unlock <font color="#808080">Bonus Skill Slot</font> 2
 2110822040||option_Mutation_CostSlot_3|<font color="#708090">Mutations</font> Required to Unlock <font color="#808080">Bonus Skill Slot</font> 3
