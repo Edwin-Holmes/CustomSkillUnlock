@@ -194,7 +194,9 @@
 	if( colorsList.Contains(SC_Blue) ) {
 		colorBorderId += "Blue";
 	}
-	// 5.00 _Top/_Bottom border frames do not include Yellow; omit it so Red/Green/Blue borders still render
+	if( colorsList.Contains(SC_Yellow) ) {	//Required for Flash to allow General (Yellow) skills in mutation slots
+		colorBorderId += "Yellow";
+	}
 
 	if (includePosition) {
 		if( BSS_SkillSlot3 <= slotId ) {
@@ -220,7 +222,7 @@
 	
 	wrappedMethod();
 	
-	if ( CSUGetMutationsColourLocked() ) {
+	if ( CSUGetMutationsColourLocked() && !CSUGetAllowYellowInMutationSlots() ) {
 		return;
 	}
 
@@ -272,7 +274,7 @@
 
 	wrappedMethod(curSlot);
 
-	if ( CSUGetMutationsColourLocked() ) {
+	if ( CSUGetMutationsColourLocked() && !CSUGetAllowYellowInMutationSlots() ) {
 		return;
 	}
 
