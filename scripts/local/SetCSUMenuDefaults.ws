@@ -4,26 +4,15 @@
 }
 
 function CSU_Initialize() {
-    var currentVersion: float = 2.1;
-    var userVersion: float = CSUMenuFloat('SkillUnlockCost', 'CSUVersion', 0.0);
+    var currentVersion: float = 2.2;
+    var userVersion: float = CSUMenuFloat('SlotUnlock', 'CSUVersion', 0.0);
 
     if (userVersion == currentVersion) {                                            // Up to date = early exit
         return;
     }
     
-    // Skill Unlock Cost Init
-    if (userVersion < 1.0) {                                                        // Apply default settings   
-        CSUMenuSet('SkillUnlockCost', 'ConfirmBuy', true);                
-        CSUMenuSet('SkillUnlockCost', 'SwordTier1', 6);
-        CSUMenuSet('SkillUnlockCost', 'SwordTier2', 12);
-        CSUMenuSet('SkillUnlockCost', 'SwordTier3', 18);
-        CSUMenuSet('SkillUnlockCost', 'MagicTier1', 6);
-        CSUMenuSet('SkillUnlockCost', 'MagicTier2', 12);
-        CSUMenuSet('SkillUnlockCost', 'MagicTier3', 18);
-        CSUMenuSet('SkillUnlockCost', 'AlchemyTier1', 6);
-        CSUMenuSet('SkillUnlockCost', 'AlchemyTier2', 12);
-        CSUMenuSet('SkillUnlockCost', 'AlchemyTier3', 18);
     // Slot Unlock Level Init
+    if (userVersion < 1.0) {                                                        // Apply default settings   
         CSUMenuSet('SlotUnlock', 'Slot1Lvl', 1);
         CSUMenuSet('SlotUnlock', 'Slot2Lvl', 2);
         CSUMenuSet('SlotUnlock', 'Slot3Lvl', 4);
@@ -45,20 +34,17 @@ function CSU_Initialize() {
         CSUMenuSet('SlotUnlock', 'MutationCostSlot3', 8);
         CSUMenuSet('SlotUnlock', 'MutationCostSlot4', 12);
         CSUMenuSet('SlotUnlock', 'MutationsColourLocked', true);
+        CSUMenuSet('SlotUnlock', 'AllowYellowInMutationSlots', false);
     // Reset Toggle Init
         CSUMenuSet('CSUReset', 'ResetProgression', false);
     }
 
-    if(userVersion < 2.1) {
-        CSUMenuSet('UnlockMethods', 'EnableColumnUnlocks', false);
-        CSUMenuSet('UnlockMethods', 'EnableAltColumnUnlocks', false);
-        CSUMenuSet('UnlockMethods', 'EnableRowUnlocks', true);
-        CSUMenuSet('UnlockMethods', 'EnablePerkRowUnlocks', false);
-        CSUMenuSet('UnlockMethods', 'EnablePerkColumnUnlocks', false);
+    if (userVersion < 2.2) {
+        CSUMenuSet('SlotUnlock', 'AllowYellowInMutationSlots', false);
     }
 
     if (userVersion < currentVersion) {
-        CSUMenuSet('SkillUnlockCost', 'CSUVersion', currentVersion);
+        CSUMenuSet('SlotUnlock', 'CSUVersion', currentVersion);
     }   
 
 }

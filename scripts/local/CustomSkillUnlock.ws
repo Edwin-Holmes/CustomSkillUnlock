@@ -1,125 +1,3 @@
-struct CSUSkillCost {
-    var skill: ESkill;
-    var cost: int;
-}
-
-@addMethod(W3PlayerAbilityManager) private function GetSkillTierCosts(): array<CSUSkillCost> {
-    var masterList: array<CSUSkillCost>;
-    var skills: array<ESkill>;
-	var swordTier1		: int = CSUMenuInt('SkillUnlockCost', 'SwordTier1', 6);	
-	var swordTier2		: int = CSUMenuInt('SkillUnlockCost', 'SwordTier2', 12);
-	var swordTier3		: int = CSUMenuInt('SkillUnlockCost', 'SwordTier3', 18);
-	var magicTier1		: int = CSUMenuInt('SkillUnlockCost', 'MagicTier1', 6);
-	var magicTier2		: int = CSUMenuInt('SkillUnlockCost', 'MagicTier2', 12);
-	var magicTier3		: int = CSUMenuInt('SkillUnlockCost', 'MagicTier3', 18);
-	var alchemyTier1	: int = CSUMenuInt('SkillUnlockCost', 'AlchemyTier1', 6);
-	var alchemyTier2	: int = CSUMenuInt('SkillUnlockCost', 'AlchemyTier2', 12);
-	var alchemyTier3	: int = CSUMenuInt('SkillUnlockCost', 'AlchemyTier3', 18);
-	
-	//Ensure logical progression & force +1 step (avoids skill grid reshuffle)
-	if (swordTier2 <= swordTier1) {
-		swordTier2 = swordTier1 + 1;
-		CSUMenuSet('SkillUnlockCost', 'SwordTier2', IntToString(swordTier2));
-		}
-	if (swordTier3 <= swordTier2) {
-		swordTier3 = swordTier2 + 1;
-		CSUMenuSet('SkillUnlockCost', 'SwordTier3', IntToString(swordTier3));
-		}
-	if (magicTier2 <= magicTier1) {
-		magicTier2 = magicTier1 + 1;
-		CSUMenuSet('SkillUnlockCost', 'MagicTier2', IntToString(magicTier2));
-		}
-	if (magicTier3 <= magicTier2) {
-		magicTier3 = magicTier2 + 1;
-		CSUMenuSet('SkillUnlockCost', 'MagicTier3', IntToString(magicTier3));
-		}
-	if (alchemyTier2 <= alchemyTier1) {
-		alchemyTier2 = alchemyTier1 + 1;
-		CSUMenuSet('SkillUnlockCost', 'AlchemyTier2', IntToString(alchemyTier2));
-		}
-	if (alchemyTier3 <= alchemyTier2) {
-		alchemyTier3 = alchemyTier2 + 1;
-		CSUMenuSet('SkillUnlockCost', 'AlchemyTier3', IntToString(alchemyTier3));
-		}
-	
-	// Sword Tiers
-    skills.Clear();
-    skills.PushBack(S_Sword_s08); skills.PushBack(S_Sword_s09); skills.PushBack(S_Sword_s15); 
-    skills.PushBack(S_Sword_s17); skills.PushBack(S_Sword_s18);
-    AddTierToCostList(masterList, skills, swordTier1);
-
-    skills.Clear();
-    skills.PushBack(S_Sword_s01); skills.PushBack(S_Sword_s02); skills.PushBack(S_Sword_s07);
-    skills.PushBack(S_Sword_s11); skills.PushBack(S_Sword_s20);
-    AddTierToCostList(masterList, skills, swordTier2);
-
-	skills.Clear();
-    skills.PushBack(S_Sword_s03); skills.PushBack(S_Sword_s05); skills.PushBack(S_Sword_s06);
-    skills.PushBack(S_Sword_s12); skills.PushBack(S_Sword_s19);
-    AddTierToCostList(masterList, skills, swordTier3);
-
-    // Magic Tiers
-    skills.Clear();
-    skills.PushBack(S_Magic_s01); skills.PushBack(S_Magic_s02); skills.PushBack(S_Magic_s03);
-    skills.PushBack(S_Magic_s04); skills.PushBack(S_Magic_s05);
-    AddTierToCostList(masterList, skills, magicTier1);
-
-	skills.Clear();
-    skills.PushBack(S_Magic_s07); skills.PushBack(S_Magic_s12); skills.PushBack(S_Magic_s15);
-    skills.PushBack(S_Magic_s16); skills.PushBack(S_Magic_s18);
-    AddTierToCostList(masterList, skills, magicTier2);
-
-	skills.Clear();
-    skills.PushBack(S_Magic_s06); skills.PushBack(S_Magic_s09); skills.PushBack(S_Magic_s11);
-    skills.PushBack(S_Magic_s14); skills.PushBack(S_Magic_s19);
-    AddTierToCostList(masterList, skills, magicTier3);
-
-	// Alchemy Tiers
-    skills.Clear();
-    skills.PushBack(S_Alchemy_s02); skills.PushBack(S_Alchemy_s05); skills.PushBack(S_Alchemy_s10);
-    skills.PushBack(S_Alchemy_s13); skills.PushBack(S_Alchemy_s20);
-    AddTierToCostList(masterList, skills, alchemyTier1);
-
-	skills.Clear();
-    skills.PushBack(S_Alchemy_s03); skills.PushBack(S_Alchemy_s06); skills.PushBack(S_Alchemy_s08);
-    skills.PushBack(S_Alchemy_s15); skills.PushBack(S_Alchemy_s19);
-    AddTierToCostList(masterList, skills, alchemyTier2);
-
-	skills.Clear();
-    skills.PushBack(S_Alchemy_s04); skills.PushBack(S_Alchemy_s07); skills.PushBack(S_Alchemy_s11);
-    skills.PushBack(S_Alchemy_s14); skills.PushBack(S_Alchemy_s17);
-    AddTierToCostList(masterList, skills, alchemyTier3);
-
-	return masterList;
-}
-
-@addMethod(W3PlayerAbilityManager) private function AddTierToCostList(out masterList: array<CSUSkillCost>, skillsToTier: array<ESkill>, cost: int) {
-    var i: int;
-    var pair: CSUSkillCost;
-
-    pair.cost = cost; 													//Set this tier's cost	
-    for (i = 0; i < skillsToTier.Size(); i += 1) {
-        pair.skill = skillsToTier[i];									//Get skills included in this tier	
-        masterList.PushBack(pair);										//Add tier to master list
-    }
-}
-
-@addMethod(W3PlayerAbilityManager) public function SetSkillUnlockCosts() {
-    var skillCosts: array<CSUSkillCost>;
-    var i, j: int;
-    
-    skillCosts = GetSkillTierCosts();
-
-    for( i = 0; i < skills.Size(); i += 1 ) {  							//Look thorugh Geralt skills list
-        for (j = 0; j < skillCosts.Size(); j += 1) {					//Look thorugh costs list
-            if (skillCosts[j].skill == skills[i].skillType) {			//Find matching skill
-                skills[i].requiredPointsSpent = skillCosts[j].cost;		//Apply cost
-                break; 													//Stop j and back out to i
-            }
-        }
-    }
-}
-
 @addMethod(W3PlayerAbilityManager) private function GetSlotUnlocks(out unlockLevel: array<int>) {
 	var i: int;
 	var slotName: name;
@@ -253,82 +131,10 @@ struct CSUSkillCost {
 	
 	am = (W3PlayerAbilityManager)GetWitcherPlayer().abilityManager;
 	if (am) {
-		am.SetSkillUnlockCosts();										//Update skill costs
 		am.UpdateSlotUnlocks();											//Update slot unlock levels
 	}
 
-	if ( !CSUShouldRowsUnlock() && !CSUShouldColumnsUnlock() && !CSUShouldAltColumnsUnlock() ) {	//If both paths disabled set vanilla behaviour
-		CSUMenuSet('SkillUnlockCost', 'EnableRowUnlocks', true);
-	}
-
-	if ( CSUShouldColumnsUnlock() && CSUShouldAltColumnsUnlock() ) {	//Prevent conflict
-		CSUMenuSet('SkillUnlockCost', 'EnableAltColumnUnlocks', false);
-	}
-
 	return retVal;
-}
-
-//Overide vanilla values with the custom ones
-@wrapMethod(W3PlayerAbilityManager) function Init(ownr : CActor, cStats : CCharacterStats, isFromLoad : bool, diff : EDifficultyMode): bool {
-    var retVal : bool;
-    retVal = wrappedMethod(ownr, cStats, isFromLoad, diff);
-
-    if (retVal && ownr == thePlayer) {
-        this.SetSkillUnlockCosts();
-    }
-    return retVal;
-}
-
-@wrapMethod(W3PlayerAbilityManager) function CanLearnSkill(skill : ESkill): bool {
-    var rowMet, columnMet, altColumnMet: bool;
-
-	if (skill >= S_Perk_01 && skill <= S_Perk_MAX) { 				//Perks
-		return this.IsPerkRequirementMet(skill);
-	}
-
-    rowMet = wrappedMethod(skill);									//Rows (vanilla)
-    
-    if (CSUShouldAltColumnsUnlock()) {								//Alt columns	
-		altColumnMet = this.IsAltColumnRequirementMet(skill);
-        if (CSUShouldRowsUnlock()) {
-            return altColumnMet || rowMet;
-        }
-
-        return altColumnMet;
-    }
-    
-    columnMet = this.IsColumnRequirementMet(skill);					//Columns
-    if (CSUShouldRowsUnlock()) {
-        return columnMet || rowMet;
-    }
-    
-    return columnMet;
-}
-
-@wrapMethod(W3PlayerAbilityManager) function HasSpentEnoughPoints(skill : ESkill): bool {
-    var rowMet, columnMet, altColumnMet: bool;
-
-	if (skill >= S_Perk_01 && skill <= S_Perk_MAX) {					//Perks
-		return this.IsPerkRequirementMet(skill);
-	}
-
-    rowMet = wrappedMethod(skill);										//Rows (vanilla)	
-
-    if (CSUShouldAltColumnsUnlock()) {									//Alt columns		
-		altColumnMet = this.IsAltColumnRequirementMet(skill);
-        if (CSUShouldRowsUnlock()) {
-            return altColumnMet || rowMet;
-        }
-
-        return altColumnMet;
-    }
-    
-	columnMet = this.IsColumnRequirementMet(skill);						//Columns	
-    if (CSUShouldRowsUnlock()) {
-        return columnMet || rowMet;
-    }
-    
-    return columnMet;
 }
 
 @wrapMethod(W3PlayerAbilityManager) function InitSkillSlots( isFromLoad : bool ) {
@@ -352,20 +158,59 @@ struct CSUSkillCost {
 }
 
 @wrapMethod(W3PlayerAbilityManager) function GetMutationColors( mutationType : EPlayerMutationType ): array< ESkillColor > {
-    var allColors : array< ESkillColor >;
+    var colors : array< ESkillColor >;
     if (!CSUGetMutationsColourLocked()) {	//Menu allows all colours
-        allColors.PushBack(SC_Blue);
-        allColors.PushBack(SC_Red);
-        allColors.PushBack(SC_Green);
-        allColors.PushBack(SC_Yellow); 		//Add General skills
-        return allColors;					//Unlocked
+        colors.PushBack(SC_Blue);
+        colors.PushBack(SC_Red);
+        colors.PushBack(SC_Green);
+        colors.PushBack(SC_Yellow); 		//Add General skills
+        return colors;						//Unlocked
     }
 
-    return wrappedMethod(mutationType);		//Locked to mutation colour
+    colors = wrappedMethod(mutationType);	//Locked to mutation colour
+    if (CSUGetAllowYellowInMutationSlots() && !colors.Contains(SC_Yellow)) {
+        colors.PushBack(SC_Yellow);
+    }
+    return colors;
+}
+
+@addMethod(CR4CharacterDupeMenu) private function CSUGetMutationColorBorderId(equippedMutationId : EPlayerMutationType, includePosition : bool, slotId : int) : string {
+	var colorsList		: array< ESkillColor >;
+	var colorBorderId	: string;
+
+	colorBorderId = "";
+	if (equippedMutationId == EPMT_None) {
+		return colorBorderId;
+	}
+
+	colorsList = ((W3PlayerAbilityManager)thePlayer.abilityManager).GetMutationColors( equippedMutationId );	//Use my colour list
+
+	if( colorsList.Contains(SC_Red) ) {
+		colorBorderId += "Red";
+	}
+	if( colorsList.Contains(SC_Green) ) {
+		colorBorderId += "Green";
+	}
+	if( colorsList.Contains(SC_Blue) ) {
+		colorBorderId += "Blue";
+	}
+	if( colorsList.Contains(SC_Yellow) ) {	//Yellow border for general skills
+		colorBorderId += "Yellow";
+	}
+
+	if (includePosition) {
+		if( BSS_SkillSlot3 <= slotId ) {
+			colorBorderId += "_Top";
+		} else {
+			colorBorderId += "_Bottom";
+		}
+	}
+
+	return colorBorderId;
 }
 
 //Effectively replaceMethod because of the flash array :(
-@wrapMethod(CR4CharacterMenu) function UpdateAppliedSkills(): void {
+@wrapMethod(CR4CharacterDupeMenu) function UpdateAppliedSkills(): void {
 	var i, slotsCount 		: int;
 	var curSlot      		: SSkillSlot;
 	var skillSlots   		: array<SSkillSlot>;
@@ -373,12 +218,11 @@ struct CSUSkillCost {
 	var gfxSlots     		: CScriptedFlashObject;
 	var gfxSlotsList 		: CScriptedFlashArray;
 	var equippedMutationId 	: EPlayerMutationType;
-	var colorsList		   	: array< ESkillColor >;
 	var colorBorderId      	: string;
 	
 	wrappedMethod();
 	
-	if ( CSUGetMutationsColourLocked() ) {
+	if ( CSUGetMutationsColourLocked() && !CSUGetAllowYellowInMutationSlots() ) {
 		return;
 	}
 
@@ -407,30 +251,7 @@ struct CSUSkillCost {
 			gfxSlots.SetMemberFlashBool( 'isMutationSkill', true );
 			gfxSlots.SetMemberFlashInt( 'unlockedOnLevel', ( curSlot.id - BSS_SkillSlot1 + 1 ) );
 			
-			if (equippedMutationId != EPMT_None) 
-			{
-				colorsList = ((W3PlayerAbilityManager)thePlayer.abilityManager).GetMutationColors( equippedMutationId );	//Use my colour list
-				
-				if( colorsList.Contains(SC_Red) )
-				{
-					colorBorderId += "Red";
-				}
-				
-				if( colorsList.Contains(SC_Green) )
-				{
-					colorBorderId += "Green";
-				}
-				
-				if( colorsList.Contains(SC_Blue) )
-				{
-					colorBorderId += "Blue";
-				}
-
-				if( colorsList.Contains(SC_Yellow) )	//Yellow border for general skills
-				{
-					colorBorderId += "Yellow";
-				}
-			}
+			colorBorderId = CSUGetMutationColorBorderId( equippedMutationId, true, curSlot.id );
 			
 			gfxSlots.SetMemberFlashString( 'colorBorder', colorBorderId );
 		}
@@ -445,25 +266,38 @@ struct CSUSkillCost {
 	m_flashValueStorage.SetFlashArray( "character.skills.slots", gfxSlotsList );
 }
 
+@wrapMethod(CR4CharacterDupeMenu) function SendEquippedSkillInfo(curSlot : SSkillSlot): void {
+	var gfxSlot       		: CScriptedFlashObject;
+	var equipedSkill  		: SSkill;
+	var colorBorderId 		: string;
+	var equippedMutationId 	: EPlayerMutationType;
 
-//Toggle skill purchase confirmation popup
-@wrapMethod(CR4CharacterMenu) function OnUpgradeSkill(skillID : ESkill) {
-	var csu_skill: SSkill;
-	csu_skill = thePlayer.GetPlayerSkill(skillID);
-	
-	if (thePlayer.IsInCombat()) {					//Vanilla prohibition
-		showNotification(GetLocStringByKeyExt("menu_cannot_perform_action_combat"));
-		OnPlaySoundEvent("gui_global_denied");
-		return false;
+	wrappedMethod(curSlot);
 
-	} else {	
-		if(!CSUGetConfirmBuy()) {
-			handleBuySkillConfirmation(skillID);
-			return true;							//Skip to the end
-		} else {
-			return wrappedMethod(skillID);			//Confirm popup
-		}
+	if ( CSUGetMutationsColourLocked() && !CSUGetAllowYellowInMutationSlots() ) {
+		return;
 	}
+
+	equippedMutationId = GetWitcherPlayer().GetEquippedMutationType();
+	equipedSkill = thePlayer.GetPlayerSkill(curSlot.socketedSkill);
+
+	gfxSlot = m_flashValueStorage.CreateTempFlashObject();
+	GetSkillGFxObject(equipedSkill, false, gfxSlot);
+
+	gfxSlot.SetMemberFlashInt('tabId', GetTabForSkill(curSlot.socketedSkill));
+	gfxSlot.SetMemberFlashInt('slotId', curSlot.id);
+	gfxSlot.SetMemberFlashInt('unlockedOnLevel', curSlot.unlockedOnLevel);
+	gfxSlot.SetMemberFlashInt('groupID', curSlot.groupID);
+	gfxSlot.SetMemberFlashBool('unlocked', curSlot.unlocked);
+
+	colorBorderId = "";
+	if( equippedMutationId != EPMT_None && curSlot.id >= BSS_SkillSlot1 )
+	{
+		colorBorderId = CSUGetMutationColorBorderId( equippedMutationId, false, curSlot.id );
+		gfxSlot.SetMemberFlashString( 'colorBorder', colorBorderId );
+	}
+
+	m_flashValueStorage.SetFlashObject( "character.skills.slot.update", gfxSlot);
 }
 
 //Clear purchases and activations; refresh character panel

@@ -1,13 +1,3 @@
-@addMethod(W3PlayerAbilityManager) private function CSUFindSkillIndex(target: ESkill, skillList: array<SSkill>): int {
-    var i: int;
-    for (i = 0; i < skillList.Size(); i += 1) {
-        if (skillList[i].skillType == target) { 		//Look through SSkill array for an ESkill	
-            return i;									//Return index of skill if found
-        }
-    }
-    return -1;
-}
-
 //Shorthand to set/get values from menu
 function CSUMenuInt(group: name, key: name, optional defaultValue: int): int {
     return StringToInt(theGame.GetInGameConfigWrapper().GetVarValue(group, key), defaultValue);
@@ -31,32 +21,12 @@ function CSUMenuSet(groupName : name, varName : name, varValue : string) {
 }
 
 //Menu toggle checks
-function CSUGetConfirmBuy(): bool {
-    return CSUMenuBool('SkillUnlockCost', 'ConfirmBuy');
-}
-
 function CSUGetMutationsColourLocked(): bool {
     return CSUMenuBool('SlotUnlock', 'MutationsColourLocked');
 }
 
-function CSUShouldPerkRowsUnlock(): bool {
-	return CSUMenuBool('UnlockMethods', 'EnablePerkRowUnlocks');
-}
-
-function CSUShouldPerkColumnsUnlock(): bool {
-	return CSUMenuBool('UnlockMethods', 'EnablePerkColumnUnlocks');
-}
-
-function CSUShouldColumnsUnlock(): bool {
-    return CSUMenuBool('UnlockMethods', 'EnableColumnUnlocks');
-}
-
-function CSUShouldRowsUnlock(): bool {
-    return CSUMenuBool('UnlockMethods', 'EnableRowUnlocks');
-}
-
-function CSUShouldAltColumnsUnlock(): bool {
-    return CSUMenuBool('UnlockMethods', 'EnableAltColumnUnlocks');
+function CSUGetAllowYellowInMutationSlots(): bool {
+    return CSUMenuBool('SlotUnlock', 'AllowYellowInMutationSlots');
 }
 
 @addMethod(CR4IngameMenu) private function CSUCheckMenuResetToggle() {
