@@ -98,8 +98,8 @@
             <Var id="MutationCostSlot3" displayName="Mutation_CostSlot_3" displayType="SLIDER;1;12;11"/>
             <Var id="MutationCostSlot4" displayName="Mutation_CostSlot_4" displayType="SLIDER;1;12;11"/>
             <Var id="Separator" displayName="" displayType="SUBTLE_SEPARATOR"/>
-            <Var id="MutationsColourLocked" displayName="Mutations_Colour_Locked" displayType="TOGGLE"/>
             <Var id="AllowYellowInMutationSlots" displayName="Allow_Yellow_In_Mutation_Slots" displayType="TOGGLE"/>
+            <Var id="MutationsColourLocked" displayName="Mutations_Colour_Locked" displayType="TOGGLE"/>
         </VisibleVars>
     </Group>
 

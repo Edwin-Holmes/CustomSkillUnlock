@@ -4,7 +4,7 @@
 }
 
 function CSU_Initialize() {
-    var currentVersion: float = 2.2;
+    var currentVersion: float = 3.0;
     var userVersion: float = CSUMenuFloat('SlotUnlock', 'CSUVersion', 0.0);
 
     if (userVersion == currentVersion) {                                            // Up to date = early exit
@@ -12,7 +12,7 @@ function CSU_Initialize() {
     }
     
     // Slot Unlock Level Init
-    if (userVersion < 1.0) {                                                        // Apply default settings   
+    if (userVersion < 3.0) {                                                        // Apply default settings   
         CSUMenuSet('SlotUnlock', 'Slot1Lvl', 0);
         CSUMenuSet('SlotUnlock', 'Slot2Lvl', 2);
         CSUMenuSet('SlotUnlock', 'Slot3Lvl', 4);
@@ -37,10 +37,6 @@ function CSU_Initialize() {
         CSUMenuSet('SlotUnlock', 'AllowYellowInMutationSlots', false);
     // Reset Toggle Init
         CSUMenuSet('CSUReset', 'ResetProgression', false);
-    }
-
-    if (userVersion < 2.2) {
-        CSUMenuSet('SlotUnlock', 'AllowYellowInMutationSlots', false);
     }
 
     if (userVersion < currentVersion) {

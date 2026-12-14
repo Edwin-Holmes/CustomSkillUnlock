@@ -37,13 +37,14 @@
 2110822039||option_Mutation_CostSlot_2|<font color="#708090">Mutations</font> Required to Unlock <font color="#808080">Bonus Skill Slot</font> 2
 2110822040||option_Mutation_CostSlot_3|<font color="#708090">Mutations</font> Required to Unlock <font color="#808080">Bonus Skill Slot</font> 3
 2110822041||option_Mutation_CostSlot_4|<font color="#708090">Mutations</font> Required to Unlock <font color="#808080">Bonus Skill Slot</font> 4
-2110822042||option_Mutations_Colour_Locked|Lock <font color="#808080">Bonus Slots</font> to <font color="#708090">Mutation</font> Colour
+2110822042||option_Allow_Yellow_In_Mutation_Slots|Allow <font color="#EFB700">Yellow</font> skills in <font color="#808080">Bonus Slots</font>
+2110822043||option_Mutations_Colour_Locked|Lock <font color="#808080">Bonus Slots</font> to <font color="#708090">Mutation</font> Colour
 ;
 ; Reset Section
-2110822043||panel_Reset|<font color="#FF0000">Reset Character</font>
-2110822044||preset_Mods_CSU_Reset|<font color="#FF0000">Reset Character Progression</font>
-2110822045||option_Reset_Progression|Reset Progression
+2110822044||panel_Reset|<font color="#FF0000">Reset Character</font>
+2110822045||preset_Mods_CSU_Reset|<font color="#FF0000">Reset Character Progression</font>
+2110822046||option_Reset_Progression|Reset Progression
 ;
-2110822046||preset_value_CSU_Preset_Default|<font color="#EFB700">Default</font>
-2110822047||preset_value_CSU_Preset_Half|<font color="#008A00">Half</font>
-2110822048||preset_value_CSU_Preset_Double|<font color="#8A0000">Double</font>
+2110822047||preset_value_CSU_Preset_Default|<font color="#EFB700">Default</font>
+2110822048||preset_value_CSU_Preset_Half|<font color="#008A00">Half</font>
+2110822049||preset_value_CSU_Preset_Double|<font color="#8A0000">Double</font>
