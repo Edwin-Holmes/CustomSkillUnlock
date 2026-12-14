@@ -194,7 +194,7 @@
 	if( colorsList.Contains(SC_Blue) ) {
 		colorBorderId += "Blue";
 	}
-	if( colorsList.Contains(SC_Yellow) ) {	//Required for Flash to allow General (Yellow) skills in mutation slots
+	if( colorsList.Contains(SC_Yellow) ) {	//Required for Flash to allow Yellow skills in BSS (but kills border colour) 
 		colorBorderId += "Yellow";
 	}
 
