@@ -4,7 +4,7 @@
     <Group id="SlotUnlock" displayName="Mods.CSU.Slot_Unlock">
         <PresetsArray>
             <Preset id="0" displayName="CSU_Preset_Default">
-                <Entry varId="Slot1Lvl" value="1"/>
+                <Entry varId="Slot1Lvl" value="0"/>
                 <Entry varId="Slot2Lvl" value="2"/>
                 <Entry varId="Slot3Lvl" value="4"/>
                 <Entry varId="Slot4Lvl" value="6"/>
@@ -28,7 +28,7 @@
                 <Entry varId="AllowYellowInMutationSlots" value="false"/>
             </Preset>
             <Preset id="1" displayName="CSU_Preset_Half">
-                <Entry varId="Slot1Lvl" value="1"/>
+                <Entry varId="Slot1Lvl" value="0"/>
                 <Entry varId="Slot2Lvl" value="1"/>
                 <Entry varId="Slot3Lvl" value="2"/>
                 <Entry varId="Slot4Lvl" value="3"/>
@@ -50,7 +50,7 @@
                 <Entry varId="MutationCostSlot4" value="6"/>
             </Preset>
             <Preset id="2" displayName="CSU_Preset_Double">
-                <Entry varId="Slot1Lvl" value="2"/>
+                <Entry varId="Slot1Lvl" value="0"/>
                 <Entry varId="Slot2Lvl" value="4"/>
                 <Entry varId="Slot3Lvl" value="8"/>
                 <Entry varId="Slot4Lvl" value="12"/>
@@ -75,23 +75,23 @@
         <VisibleVars>
             <Var id="CSUVersion" displayName="" displayType="SLIDER;0;100;100" visibilityCondition="hideAlways"/>
             <Var id="CSUSlotUnlockInit" displayName="" displayType="TOGGLE" visibilityCondition="hideAlways"/>
-            <Var id="Slot1Lvl" displayName="Slot_1_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot2Lvl" displayName="Slot_2_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot3Lvl" displayName="Slot_3_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot4Lvl" displayName="Slot_4_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot5Lvl" displayName="Slot_5_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot6Lvl" displayName="Slot_6_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot7Lvl" displayName="Slot_7_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot8Lvl" displayName="Slot_8_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot9Lvl" displayName="Slot_9_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot10Lvl" displayName="Slot_10_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot11Lvl" displayName="Slot_11_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Slot12Lvl" displayName="Slot_12_Lvl" displayType="SLIDER;1;50;49"/>
+            <Var id="Slot1Lvl" displayName="Slot_1_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot2Lvl" displayName="Slot_2_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot3Lvl" displayName="Slot_3_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot4Lvl" displayName="Slot_4_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot5Lvl" displayName="Slot_5_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot6Lvl" displayName="Slot_6_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot7Lvl" displayName="Slot_7_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot8Lvl" displayName="Slot_8_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot9Lvl" displayName="Slot_9_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot10Lvl" displayName="Slot_10_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot11Lvl" displayName="Slot_11_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Slot12Lvl" displayName="Slot_12_Lvl" displayType="SLIDER;0;50;50"/>
             <Var id="Separator" displayName="" displayType="SUBTLE_SEPARATOR"/>
-            <Var id="Mutagen1Lvl" displayName="Mutagen_1_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Mutagen2Lvl" displayName="Mutagen_2_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Mutagen3Lvl" displayName="Mutagen_3_Lvl" displayType="SLIDER;1;50;49"/>
-            <Var id="Mutagen4Lvl" displayName="Mutagen_4_Lvl" displayType="SLIDER;1;50;49"/>
+            <Var id="Mutagen1Lvl" displayName="Mutagen_1_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Mutagen2Lvl" displayName="Mutagen_2_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Mutagen3Lvl" displayName="Mutagen_3_Lvl" displayType="SLIDER;0;50;50"/>
+            <Var id="Mutagen4Lvl" displayName="Mutagen_4_Lvl" displayType="SLIDER;0;50;50"/>
             <Var id="Separator" displayName="" displayType="SUBTLE_SEPARATOR"/>
             <Var id="MutationCostSlot1" displayName="Mutation_CostSlot_1" displayType="SLIDER;1;12;11"/>
             <Var id="MutationCostSlot2" displayName="Mutation_CostSlot_2" displayType="SLIDER;1;12;11"/>

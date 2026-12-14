@@ -5,7 +5,7 @@
 	//Populate array
     unlockLevel.Clear();
 
-    unlockLevel.PushBack(CSUMenuInt('SlotUnlock', 'Slot1Lvl', 1));
+    unlockLevel.PushBack(CSUMenuInt('SlotUnlock', 'Slot1Lvl', 0));
 	unlockLevel.PushBack(CSUMenuInt('SlotUnlock', 'Slot2Lvl', 2));
 	unlockLevel.PushBack(CSUMenuInt('SlotUnlock', 'Slot3Lvl', 4));
 	unlockLevel.PushBack(CSUMenuInt('SlotUnlock', 'Slot4Lvl', 6));

@@ -13,7 +13,7 @@ function CSU_Initialize() {
     
     // Slot Unlock Level Init
     if (userVersion < 1.0) {                                                        // Apply default settings   
-        CSUMenuSet('SlotUnlock', 'Slot1Lvl', 1);
+        CSUMenuSet('SlotUnlock', 'Slot1Lvl', 0);
         CSUMenuSet('SlotUnlock', 'Slot2Lvl', 2);
         CSUMenuSet('SlotUnlock', 'Slot3Lvl', 4);
         CSUMenuSet('SlotUnlock', 'Slot4Lvl', 6);
